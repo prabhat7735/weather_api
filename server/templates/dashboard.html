@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Search Weather</h2>
+    <form method="post" class="form form-inline">
+        <label>
+            Location
+            <input type="text" name="location" placeholder="City or place" value="{{ location }}" required>
+        </label>
+        <button type="submit">Check weather</button>
+    </form>
+
+    {% if error %}
+        <div class="alert danger">{{ error }}</div>
+    {% endif %}
+
+    {% if weather %}
+        <div class="weather-result">
+            <h3>{{ weather.name }}, {{ weather.country }}</h3>
+            <ul>
+                <li><strong>Temperature:</strong> {{ weather.temperature }} °C</li>
+                <li><strong>Wind speed:</strong> {{ weather.windspeed }} km/h</li>
+                <li><strong>Wind direction:</strong> {{ weather.winddirection }}°</li>
+                <li><strong>Updated at:</strong> {{ weather.time }}</li>
+            </ul>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
